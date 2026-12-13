@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { PiEyeLight, PiEyeSlashLight } from "react-icons/pi";
 import { login } from "@/app/admin/login/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +10,7 @@ import { Label } from "@/components/ui/label";
 
 export default function AdminLoginPage() {
   const [state, formAction, pending] = useActionState(login, undefined);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-cocoa px-5">
@@ -44,14 +46,28 @@ export default function AdminLoginPage() {
             <Label htmlFor="password" className="text-pearl/70">
               Password
             </Label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              className="border-pearl/20 bg-transparent text-pearl placeholder:text-pearl/35"
-            />
+            <div className="relative">
+              <Input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                required
+                autoComplete="current-password"
+                className="border-pearl/20 bg-transparent pr-10 text-pearl placeholder:text-pearl/35"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-pearl/50 transition-colors hover:text-pearl"
+              >
+                {showPassword ? (
+                  <PiEyeSlashLight size={18} />
+                ) : (
+                  <PiEyeLight size={18} />
+                )}
+              </button>
+            </div>
           </div>
 
           {state?.error ? (
