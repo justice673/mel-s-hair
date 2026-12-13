@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { adminNavLinks } from "@/components/admin/admin-nav-links";
@@ -10,13 +11,22 @@ export default function AdminSidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex">
-      <div className="border-b border-sidebar-border px-5 py-5">
-        <p className="font-heading text-xl font-medium text-sidebar-foreground">
-          Mel&apos;s Lux Hairs
-        </p>
-        <p className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-sidebar-foreground/50">
-          Admin
-        </p>
+      <div className="flex items-center gap-3 border-b border-sidebar-border px-5 py-5">
+        <Image
+          src="/images/mel's-logo.PNG"
+          alt=""
+          width={40}
+          height={40}
+          className="size-10 shrink-0 rounded-md object-contain"
+        />
+        <div className="min-w-0">
+          <p className="truncate font-heading text-xl font-medium text-sidebar-foreground">
+            Mel&apos;s Lux Hairs
+          </p>
+          <p className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-sidebar-foreground/50">
+            Admin
+          </p>
+        </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4">

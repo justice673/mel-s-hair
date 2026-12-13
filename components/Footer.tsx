@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   PiEnvelopeSimpleLight,
@@ -30,11 +31,14 @@ export default function Footer({ settings }: { settings: Settings }) {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
           <div className="max-w-sm">
-            <Link
-              href="/"
-              className="font-heading text-[1.8rem] font-medium tracking-tight text-pearl"
-            >
-              Mel&apos;s Lux Hairs
+            <Link href="/" className="inline-block">
+              <Image
+                src="/images/mel's-logo.PNG"
+                alt="Mel's Lux Hairs"
+                width={72}
+                height={72}
+                className="size-16 rounded-md object-contain"
+              />
             </Link>
             <p className="mt-5 text-[0.98rem] font-light leading-relaxed text-pearl/65">
               Premium wigs and soft textures for everyday glam — curated with

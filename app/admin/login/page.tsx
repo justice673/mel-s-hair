@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState } from "react";
 import { login } from "@/app/admin/login/actions";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,14 @@ export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-cocoa px-5">
       <div className="w-full max-w-sm border border-pearl/15 bg-[#161616] p-8 sm:p-10">
-        <h1 className="font-heading text-3xl font-medium text-pearl">
+        <Image
+          src="/images/mel's-logo.PNG"
+          alt="Mel's Lux Hairs"
+          width={64}
+          height={64}
+          className="size-16 rounded-md object-contain"
+        />
+        <h1 className="mt-5 font-heading text-3xl font-medium text-pearl">
           Admin sign in
         </h1>
         <p className="mt-2 text-[0.9rem] text-pearl/55">

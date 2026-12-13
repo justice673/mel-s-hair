@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -62,9 +63,16 @@ export default function Navbar() {
         <nav className="mx-auto flex h-[4.25rem] w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
           <Link
             href="/"
-            className="font-heading text-[1.55rem] font-medium leading-none tracking-[0.02em] transition-opacity hover:opacity-70"
+            className="shrink-0 transition-opacity hover:opacity-70"
           >
-            Mel&apos;s Lux Hairs
+            <Image
+              src="/images/mel's-logo.PNG"
+              alt="Mel's Lux Hairs"
+              width={64}
+              height={64}
+              priority
+              className="size-14 rounded-md object-contain sm:size-16"
+            />
           </Link>
 
           <ul className="hidden items-center gap-8 md:flex lg:gap-9">

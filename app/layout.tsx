@@ -30,6 +30,10 @@ export const metadata: Metadata = {
   title: "Mel's Lux Hairs | Premium Wigs & Luxury Hair",
   description:
     "Shop premium wigs and luxury hair units at Mel's Lux Hairs — soft textures, clean installs, and confidence in every strand.",
+  icons: {
+    icon: "/images/mel's-logo.PNG",
+    apple: "/images/mel's-logo.PNG",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

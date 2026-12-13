@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
@@ -31,13 +32,22 @@ export default function AdminSidebarSheet() {
         side="left"
         className="flex w-[min(100%,20rem)] flex-col gap-0 bg-sidebar p-0 text-sidebar-foreground"
       >
-        <SheetHeader className="border-b border-sidebar-border px-5 py-5">
-          <SheetTitle className="font-heading text-xl font-medium text-sidebar-foreground">
-            Mel&apos;s Lux Hairs
-          </SheetTitle>
-          <p className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-sidebar-foreground/50">
-            Admin
-          </p>
+        <SheetHeader className="flex-row items-center gap-3 border-b border-sidebar-border px-5 py-5">
+          <Image
+            src="/images/mel's-logo.PNG"
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 shrink-0 rounded-md object-contain"
+          />
+          <div className="min-w-0">
+            <SheetTitle className="truncate font-heading text-xl font-medium text-sidebar-foreground">
+              Mel&apos;s Lux Hairs
+            </SheetTitle>
+            <p className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-sidebar-foreground/50">
+              Admin
+            </p>
+          </div>
         </SheetHeader>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4">
