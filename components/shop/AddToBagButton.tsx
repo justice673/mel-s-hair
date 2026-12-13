@@ -2,7 +2,7 @@
 
 import { PiHandbagSimpleLight } from "react-icons/pi";
 import { useCart } from "@/components/cart/CartContext";
-import { products } from "@/lib/products";
+import { useProducts } from "@/components/ProductsContext";
 
 type AddToBagButtonProps = {
   productId: string;
@@ -14,6 +14,7 @@ export default function AddToBagButton({
   productName,
 }: AddToBagButtonProps) {
   const { addItem } = useCart();
+  const products = useProducts();
   const product = products.find((entry) => entry.id === productId);
   if (!product || product.stock <= 0) return null;
 

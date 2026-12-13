@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-import Providers from "@/components/Providers";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const outfit = Outfit({
+const outfit = localFont({
+  src: "./fonts/outfit-variable.woff2",
   variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const fraunces = localFont({
+  src: [
+    {
+      path: "./fonts/fraunces-normal-variable.woff2",
+      style: "normal",
+      weight: "100 900",
+    },
+    {
+      path: "./fonts/fraunces-italic-variable.woff2",
+      style: "italic",
+      weight: "100 900",
+    },
+  ],
+  variable: "--font-fraunces",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,14 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-cocoa">
-        <Providers>
-          <Navbar />
-          <div className="flex min-h-full flex-1 flex-col">{children}</div>
-          <Footer />
-        </Providers>
+        {children}
       </body>
     </html>
   );

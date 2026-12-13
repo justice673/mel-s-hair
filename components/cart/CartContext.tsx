@@ -8,7 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { products, type Product } from "@/lib/products";
+import { useProducts } from "@/components/ProductsContext";
+import type { Product } from "@/lib/products";
 
 export type CartItem = {
   product: Product;
@@ -31,45 +32,40 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-const starterIds = ["1", "2"];
-
 export function CartProvider({ children }: { children: ReactNode }) {
+  const products = useProducts();
   const [isOpen, setIsOpen] = useState(false);
-  const [items, setItems] = useState<CartItem[]>(() =>
-    starterIds
-      .map((id) => {
-        const product = products.find((entry) => entry.id === id);
-        return product ? { product, quantity: 1 } : null;
-      })
-      .filter((item): item is CartItem => item !== null),
-  );
+  const [items, setItems] = useState<CartItem[]>([]);
 
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
   const toggleCart = useCallback(() => setIsOpen((value) => !value), []);
 
-  const addItem = useCallback((productId: string, quantity = 1) => {
-    const product = products.find((entry) => entry.id === productId);
-    if (!product || product.stock <= 0) return;
+  const addItem = useCallback(
+    (productId: string, quantity = 1) => {
+      const product = products.find((entry) => entry.id === productId);
+      if (!product || product.stock <= 0) return;
 
-    const amount = Math.max(1, Math.min(quantity, product.stock));
+      const amount = Math.max(1, Math.min(quantity, product.stock));
 
-    setItems((current) => {
-      const existing = current.find((item) => item.product.id === productId);
-      if (existing) {
-        return current.map((item) =>
-          item.product.id === productId
-            ? {
-                ...item,
-                quantity: Math.min(item.quantity + amount, product.stock),
-              }
-            : item,
-        );
-      }
-      return [...current, { product, quantity: amount }];
-    });
-    setIsOpen(true);
-  }, []);
+      setItems((current) => {
+        const existing = current.find((item) => item.product.id === productId);
+        if (existing) {
+          return current.map((item) =>
+            item.product.id === productId
+              ? {
+                  ...item,
+                  quantity: Math.min(item.quantity + amount, product.stock),
+                }
+              : item,
+          );
+        }
+        return [...current, { product, quantity: amount }];
+      });
+      setIsOpen(true);
+    },
+    [products],
+  );
 
   const removeItem = useCallback((productId: string) => {
     setItems((current) =>

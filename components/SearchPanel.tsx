@@ -8,9 +8,8 @@ import {
   PiMagnifyingGlassLight,
   PiXLight,
 } from "react-icons/pi";
-import { formatPrice, products } from "@/lib/products";
-
-const popular = products.filter((p) => p.isBestSeller || p.isNew).slice(0, 4);
+import { formatPrice } from "@/lib/products";
+import { useProducts } from "@/components/ProductsContext";
 
 const suggestions = [
   { label: "Straight", href: "/textures/straight" },
@@ -27,8 +26,14 @@ type SearchPanelProps = {
 };
 
 export default function SearchPanel({ open, onClose }: SearchPanelProps) {
+  const products = useProducts();
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const popular = useMemo(
+    () => products.filter((p) => p.isBestSeller || p.isNew).slice(0, 4),
+    [products],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -68,7 +73,7 @@ export default function SearchPanel({ open, onClose }: SearchPanelProps) {
         return haystack.includes(trimmed);
       })
       .slice(0, 4);
-  }, [trimmed]);
+  }, [products, trimmed]);
 
   if (!open) return null;
 

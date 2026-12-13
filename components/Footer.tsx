@@ -4,6 +4,7 @@ import {
   PiInstagramLogoLight,
   PiTiktokLogoLight,
 } from "react-icons/pi";
+import type { Settings } from "@/lib/data/settings";
 
 const shopLinks = [
   { href: "/shop", label: "Shop" },
@@ -23,7 +24,7 @@ const companyLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Footer() {
+export default function Footer({ settings }: { settings: Settings }) {
   return (
     <footer className="bg-cocoa px-5 pb-10 pt-20 text-pearl sm:px-8 lg:px-10 lg:pt-24">
       <div className="mx-auto max-w-7xl">
@@ -41,21 +42,21 @@ export default function Footer() {
             </p>
             <div className="mt-7 flex items-center gap-2">
               <a
-                href="https://instagram.com"
+                href={settings.instagramUrl}
                 aria-label="Instagram"
                 className="grid size-10 place-items-center text-pearl/80 transition-colors hover:text-champagne"
               >
                 <PiInstagramLogoLight size={20} />
               </a>
               <a
-                href="https://tiktok.com"
+                href={settings.tiktokUrl}
                 aria-label="TikTok"
                 className="grid size-10 place-items-center text-pearl/80 transition-colors hover:text-champagne"
               >
                 <PiTiktokLogoLight size={20} />
               </a>
               <a
-                href="mailto:hello@melsluxhairs.com"
+                href={`mailto:${settings.email}`}
                 aria-label="Email"
                 className="grid size-10 place-items-center text-pearl/80 transition-colors hover:text-champagne"
               >

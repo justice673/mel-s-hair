@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { PiArrowUpRightLight } from "react-icons/pi";
 import ProductCard from "@/components/shop/ProductCard";
-import { products } from "@/lib/products";
+import { getAllProducts } from "@/lib/data/products";
 
-const featured = products.filter((product) => product.isBestSeller).slice(0, 4);
+export default async function FeaturedProducts() {
+  const products = await getAllProducts();
+  const featured = products.filter((product) => product.isBestSeller).slice(0, 4);
 
-export default function FeaturedProducts() {
   return (
     <section className="bg-blush/35 px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
       <div className="mx-auto max-w-7xl">

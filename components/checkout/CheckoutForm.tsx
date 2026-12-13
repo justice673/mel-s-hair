@@ -9,7 +9,11 @@ import { useCart } from "@/components/cart/CartContext";
 import { formatPrice } from "@/lib/products";
 import { buildWhatsAppUrl } from "@/lib/site";
 
-export default function CheckoutForm() {
+export default function CheckoutForm({
+  ownerWhatsapp,
+}: {
+  ownerWhatsapp: string;
+}) {
   const router = useRouter();
   const { items, subtotal, itemCount, clearCart } = useCart();
   const [name, setName] = useState("");
@@ -53,7 +57,7 @@ export default function CheckoutForm() {
       .filter(Boolean)
       .join("\n");
 
-    const url = buildWhatsAppUrl(message);
+    const url = buildWhatsAppUrl(ownerWhatsapp, message);
     window.open(url, "_blank", "noopener,noreferrer");
     clearCart();
     router.push("/shop");
