@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useActionState, useState } from "react";
-import { PiEyeLight, PiEyeSlashLight } from "react-icons/pi";
+import { PiEyeLight, PiEyeSlashLight, PiLockLight, PiUserLight } from "react-icons/pi";
 import { login } from "@/app/admin/login/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,26 +34,34 @@ export default function AdminLoginPage() {
             <Label htmlFor="username" className="text-pearl/70">
               Username
             </Label>
-            <Input
-              id="username"
-              name="username"
-              required
-              autoComplete="username"
-              className="border-pearl/20 bg-transparent text-pearl placeholder:text-pearl/35"
-            />
+            <div className="relative">
+              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center px-3 text-pearl/50">
+                <PiUserLight size={18} />
+              </span>
+              <Input
+                id="username"
+                name="username"
+                required
+                autoComplete="username"
+                className="border-pearl/20 bg-transparent pl-10 text-pearl placeholder:text-pearl/35"
+              />
+            </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="password" className="text-pearl/70">
               Password
             </Label>
             <div className="relative">
+              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center px-3 text-pearl/50">
+                <PiLockLight size={18} />
+              </span>
               <Input
                 id="password"
                 name="password"
                 type={showPassword ? "text" : "password"}
                 required
                 autoComplete="current-password"
-                className="border-pearl/20 bg-transparent pr-10 text-pearl placeholder:text-pearl/35"
+                className="border-pearl/20 bg-transparent pr-10 pl-10 text-pearl placeholder:text-pearl/35"
               />
               <button
                 type="button"
